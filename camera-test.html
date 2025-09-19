@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Test - ZenSync</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+        }
+        button {
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        }
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #efe;
+            color: #3c3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        video {
+            width: 100%;
+            max-width: 640px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .status {
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 Camera Access Test</h1>
+        
+        <div class="test-section">
+            <h3>Browser Information</h3>
+            <div id="browserInfo" class="info"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Camera Test</h3>
+            <button onclick="testCamera()">Test Camera Access</button>
+            <button onclick="stopCamera()">Stop Camera</button>
+            <div id="cameraStatus" class="status"></div>
+            <video id="cameraVideo" autoplay muted playsinline style="display: none;"></video>
+        </div>
+        
+        <div class="test-section">
+            <h3>Manual Camera Test</h3>
+            <button onclick="manualCameraTest()">Manual Camera Test</button>
+            <div id="manualStatus" class="status"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Go to Main App</h3>
+            <button onclick="window.location.href='/'">Open ZenSync App</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStream = null;
+        
+        // Display browser information
+        function displayBrowserInfo() {
+            const info = document.getElementById('browserInfo');
+            info.innerHTML = `
+                <strong>User Agent:</strong> ${navigator.userAgent}<br>
+                <strong>Protocol:</strong> ${location.protocol}<br>
+                <strong>Hostname:</strong> ${location.hostname}<br>
+                <strong>MediaDevices Support:</strong> ${navigator.mediaDevices ? 'Yes' : 'No'}<br>
+                <strong>getUserMedia Support:</strong> ${navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? 'Yes' : 'No'}<br>
+                <strong>Secure Context:</strong> ${location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'Yes' : 'No'}
+            `;
+        }
+        
+        // Test camera access
+        async function testCamera() {
+            const status = document.getElementById('cameraStatus');
+            const video = document.getElementById('cameraVideo');
+            
+            status.textContent = 'Testing camera access...';
+            status.className = 'status';
+            
+            try {
+                // Check browser support
+                if (!navigator.mediaDevices) {
+                    throw new Error('MediaDevices API not supported');
+                }
+                
+                if (!navigator.mediaDevices.getUserMedia) {
+                    throw new Error('getUserMedia not supported');
+                }
+                
+                // Check secure context
+                const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                if (!isSecure) {
+                    throw new Error('Camera access requires HTTPS or localhost');
+                }
+                
+                // Request camera
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: { ideal: 640 },
+                        height: { ideal: 480 },
+                        facingMode: 'user'
+                    },
+                    audio: false
+                });
+                
+                currentStream = stream;
+                video.srcObject = stream;
+                video.style.display = 'block';
+                
+                status.textContent = '✅ Camera access successful!';
+                status.className = 'status success';
+                
+                console.log('Camera stream:', stream);
+                console.log('Video tracks:', stream.getVideoTracks());
+                
+            } catch (error) {
+                console.error('Camera error:', error);
+                status.textContent = `❌ Camera error: ${error.message}`;
+                status.className = 'status error';
+            }
+        }
+        
+        // Stop camera
+        function stopCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+            
+            const video = document.getElementById('cameraVideo');
+            video.srcObject = null;
+            video.style.display = 'none';
+            
+            const status = document.getElementById('cameraStatus');
+            status.textContent = 'Camera stopped';
+            status.className = 'status';
+        }
+        
+        // Manual camera test with detailed logging
+        async function manualCameraTest() {
+            const status = document.getElementById('manualStatus');
+            status.textContent = 'Running manual test...';
+            status.className = 'status';
+            
+            try {
+                console.log('=== Manual Camera Test ===');
+                console.log('1. Checking MediaDevices API...');
+                
+                if (!navigator.mediaDevices) {
+                    throw new Error('MediaDevices API not available');
+                }
+                console.log('✅ MediaDevices API available');
+                
+                console.log('2. Checking getUserMedia...');
+                if (!navigator.mediaDevices.getUserMedia) {
+                    throw new Error('getUserMedia not available');
+                }
+                console.log('✅ getUserMedia available');
+                
+                console.log('3. Checking secure context...');
+                const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                if (!isSecure) {
+                    throw new Error(`Not in secure context. Protocol: ${location.protocol}, Hostname: ${location.hostname}`);
+                }
+                console.log('✅ Secure context confirmed');
+                
+                console.log('4. Requesting camera access...');
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: false
+                });
+                
+                console.log('✅ Camera access granted!');
+                console.log('Stream details:', stream);
+                console.log('Video tracks:', stream.getVideoTracks());
+                
+                // Stop the test stream
+                stream.getTracks().forEach(track => {
+                    console.log(`Stopping ${track.kind} track:`, track.label);
+                    track.stop();
+                });
+                
+                status.textContent = '✅ Manual test passed! Camera is working.';
+                status.className = 'status success';
+                
+            } catch (error) {
+                console.error('Manual test failed:', error);
+                status.textContent = `❌ Manual test failed: ${error.message}`;
+                status.className = 'status error';
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayBrowserInfo();
+        });
+    </script>
+</body>
+</html>

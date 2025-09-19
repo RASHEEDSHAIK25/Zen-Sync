@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSync Audio Test - Free Sounds</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .audio-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .audio-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+        }
+        .audio-card.playing {
+            border-color: #10B981;
+            background: #f0fdf4;
+        }
+        .emotion-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .emotion-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .sound-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .play-btn {
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .play-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        .play-btn.playing {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .info-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 5px 0;
+            color: #666;
+        }
+        .feature-list li::before {
+            content: "✅ ";
+            color: #10B981;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 ZenSync Audio Test - Free Sounds</h1>
+        
+        <div class="info-section">
+            <div class="info-title">🔊 Enhanced Audio Features:</div>
+            <ul class="feature-list">
+                <li>Free, non-copyright sound samples</li>
+                <li>Natural ambient soundscapes</li>
+                <li>Binaural beats for brainwave entrainment</li>
+                <li>Emotion-specific audio therapy</li>
+                <li>Real-time frequency modulation</li>
+                <li>Stereo spatial audio</li>
+            </ul>
+        </div>
+        
+        <div class="audio-grid">
+            <div class="audio-card" data-emotion="Happy">
+                <div class="emotion-icon">😊</div>
+                <div class="emotion-name">Happy</div>
+                <div class="sound-description">Gentle forest sounds with birds</div>
+                <button class="play-btn" onclick="testAudio('Happy')">Play Audio</button>
+            </div>
+            
+            <div class="audio-card" data-emotion="Sad">
+                <div class="emotion-icon">😢</div>
+                <div class="emotion-name">Sad</div>
+                <div class="sound-description">Soft rain and distant thunder</div>
+                <button class="play-btn" onclick="testAudio('Sad')">Play Audio</button>
+            </div>
+            
+            <div class="audio-card" data-emotion="Angry">
+                <div class="emotion-icon">😠</div>
+                <div class="emotion-name">Angry</div>
+                <div class="sound-description">Calming ocean waves</div>
+                <button class="play-btn" onclick="testAudio('Angry')">Play Audio</button>
+            </div>
+            
+            <div class="audio-card" data-emotion="Surprise">
+                <div class="emotion-icon">😲</div>
+                <div class="emotion-name">Surprise</div>
+                <div class="sound-description">Gentle wind through trees</div>
+                <button class="play-btn" onclick="testAudio('Surprise')">Play Audio</button>
+            </div>
+            
+            <div class="audio-card" data-emotion="Fear">
+                <div class="emotion-icon">😨</div>
+                <div class="emotion-name">Fear</div>
+                <div class="sound-description">Tibetan singing bowls</div>
+                <button class="play-btn" onclick="testAudio('Fear')">Play Audio</button>
+            </div>
+            
+            <div class="audio-card" data-emotion="Disgust">
+                <div class="emotion-icon">🤢</div>
+                <div class="emotion-name">Disgust</div>
+                <div class="sound-description">Babbling brook sounds</div>
+                <button class="play-btn" onclick="testAudio('Disgust')">Play Audio</button>
+            </div>
+            
+            <div class="audio-card" data-emotion="Neutral">
+                <div class="emotion-icon">😐</div>
+                <div class="emotion-name">Neutral</div>
+                <div class="sound-description">Minimal ambient tones</div>
+                <button class="play-btn" onclick="testAudio('Neutral')">Play Audio</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="stopAllAudio()" style="background: #ef4444; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                🛑 Stop All Audio
+            </button>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" style="color: #8B5CF6; text-decoration: none; font-weight: 600;">
+                ← Back to ZenSync App
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Include the brainwave audio system
+        const script = document.createElement('script');
+        script.src = '/script.js';
+        document.head.appendChild(script);
+        
+        let currentAudio = null;
+        
+        function testAudio(emotion) {
+            // Stop current audio
+            if (currentAudio) {
+                currentAudio.stopBrainwave();
+            }
+            
+            // Create new audio instance
+            currentAudio = new BrainwaveAudio();
+            
+            // Start audio for the emotion
+            currentAudio.startBrainwave(emotion);
+            
+            // Update UI
+            document.querySelectorAll('.audio-card').forEach(card => {
+                card.classList.remove('playing');
+            });
+            
+            document.querySelector(`[data-emotion="${emotion}"]`).classList.add('playing');
+            
+            // Update button text
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.textContent = 'Play Audio';
+                btn.classList.remove('playing');
+            });
+            
+            event.target.textContent = 'Playing...';
+            event.target.classList.add('playing');
+        }
+        
+        function stopAllAudio() {
+            if (currentAudio) {
+                currentAudio.stopBrainwave();
+                currentAudio = null;
+            }
+            
+            // Reset UI
+            document.querySelectorAll('.audio-card').forEach(card => {
+                card.classList.remove('playing');
+            });
+            
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.textContent = 'Play Audio';
+                btn.classList.remove('playing');
+            });
+        }
+        
+        // Auto-stop after 30 seconds
+        setInterval(() => {
+            if (currentAudio && currentAudio.isPlaying) {
+                const now = Date.now();
+                if (!window.audioStartTime) {
+                    window.audioStartTime = now;
+                } else if (now - window.audioStartTime > 30000) {
+                    stopAllAudio();
+                    window.audioStartTime = null;
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

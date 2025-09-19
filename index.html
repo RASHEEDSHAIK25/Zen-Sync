@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSync - Student Mental Wellness Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-circle">
+                    <div class="logo-inner">
+                        <div class="waveform"></div>
+                        <div class="profile-silhouette"></div>
+                        <div class="digital-blocks">
+                            <div class="block"></div>
+                            <div class="block"></div>
+                            <div class="block"></div>
+                            <div class="block"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="logo-text">ZenSync</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#detect" class="nav-link">Detect</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Student Mental Wellness Hub</h1>
+                <p class="hero-subtitle">AI-powered emotion detection and brainwave therapy designed specifically for students' mental health and academic success</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('detect')">Start Detection</button>
+                    <button class="btn-secondary" onclick="scrollToSection('features')">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="expression-demo">
+                    <div class="camera-frame">
+                        <div class="camera-placeholder">
+                            <div class="camera-icon">📷</div>
+                            <p>Camera Feed</p>
+                        </div>
+                        <div class="detection-overlay">
+                            <div class="face-box"></div>
+                            <div class="expression-label">Happy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Student Mental Health Support</h2>
+            <p class="section-subtitle">Comprehensive wellness tools designed for academic stress, emotional regulation, and mental health awareness</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Academic Stress Relief</h3>
+                    <p>Personalized brainwave therapy to help manage exam anxiety, study stress, and academic pressure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">😌</div>
+                    <h3>Emotion Regulation</h3>
+                    <p>Real-time emotion detection with instant brainwave audio to help students regulate their emotional state.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Student Analytics</h3>
+                    <p>Track your emotional patterns, stress levels, and mental wellness trends over time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <h3>Focus Enhancement</h3>
+                    <p>Binaural beats and brainwave therapy designed to improve concentration and study performance.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌙</div>
+                    <h3>Sleep Support</h3>
+                    <p>Relaxing brainwave frequencies to help students with sleep issues and insomnia.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Peer Support</h3>
+                    <p>Connect with other students facing similar mental health challenges and share wellness strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detection Section -->
+    <section id="detect" class="detection">
+        <div class="container">
+            <h2 class="section-title">Student Wellness Check</h2>
+            <p class="section-subtitle">Take a quick mental health check and get personalized brainwave therapy</p>
+            
+            <div class="detection-container">
+                <div class="detection-panel">
+                    <div class="input-section">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <div class="upload-icon">📁</div>
+                                <p>Drag & drop an image here</p>
+                                <p class="upload-subtext">or click to browse</p>
+                                <input type="file" id="fileInput" accept="image/*" hidden>
+                            </div>
+                        </div>
+                        
+                        <div class="camera-section">
+                            <button class="camera-btn" id="cameraBtn">
+                                <span class="camera-icon">📷</span>
+                                Use Camera
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" alt="Preview">
+                        <button class="remove-btn" id="removeBtn">×</button>
+                    </div>
+                </div>
+                
+                <div class="results-panel">
+                    <h3>Detection Results</h3>
+                    <div class="results-content" id="resultsContent">
+                        <div class="no-results">
+                            <div class="no-results-icon">🎭</div>
+                            <p>Upload an image or use camera to see expression analysis</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Brainwave Audio Controls -->
+                    <div class="brainwave-controls" id="brainwaveControls" style="display: none;">
+                        <h4>🧠 Brainwave Audio</h4>
+                        <div class="audio-visualizer" id="audioVisualizer">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <div class="audio-controls">
+                            <button class="audio-btn" id="playPauseBtn">▶️ Play Brainwave</button>
+                            <button class="audio-btn" id="stopBtn">⏹️ Stop</button>
+                            <div class="volume-control">
+                                <label>Volume:</label>
+                                <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                            </div>
+                        </div>
+                        <div class="frequency-info" id="frequencyInfo">
+                            <span class="frequency-label">Current Frequency:</span>
+                            <span class="frequency-value" id="currentFreq">-- Hz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Analytics Section -->
+    <section id="analytics" class="analytics">
+        <div class="container">
+            <h2 class="section-title">Student Wellness Analytics</h2>
+            <p class="section-subtitle">Track your mental health patterns and academic performance insights</p>
+            
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-icon">📈</div>
+                    <h3>Stress Level Trends</h3>
+                    <div class="chart-placeholder">
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 80%"></div>
+                        <div class="chart-bar" style="height: 45%"></div>
+                        <div class="chart-bar" style="height: 70%"></div>
+                        <div class="chart-bar" style="height: 55%"></div>
+                    </div>
+                    <p>Weekly stress pattern analysis</p>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">😊</div>
+                    <h3>Emotion Distribution</h3>
+                    <div class="emotion-chart">
+                        <div class="emotion-item">
+                            <span class="emotion-label">Happy</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" style="width: 65%; background: #10B981;"></div>
+                            </div>
+                            <span class="emotion-percent">65%</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-label">Stressed</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" style="width: 25%; background: #EF4444;"></div>
+                            </div>
+                            <span class="emotion-percent">25%</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-label">Neutral</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" style="width: 10%; background: #6B7280;"></div>
+                            </div>
+                            <span class="emotion-percent">10%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">🎯</div>
+                    <h3>Focus Sessions</h3>
+                    <div class="focus-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Study Sessions</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.2h</span>
+                            <span class="stat-label">Avg Duration</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">85%</span>
+                            <span class="stat-label">Focus Score</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About ZenSync for Students</h2>
+                    <p>ZenSync is a revolutionary mental wellness platform designed specifically for students. We understand the unique challenges of academic life - from exam stress to social pressures - and provide AI-powered tools to help you thrive.</p>
+                    <p>Our platform combines cutting-edge emotion detection with personalized brainwave therapy, creating a comprehensive mental health support system that grows with you throughout your academic journey.</p>
+                </div>
+                <div class="about-visual">
+                    <div class="tech-stack">
+                        <div class="tech-item">Student-Focused</div>
+                        <div class="tech-item">Mental Wellness</div>
+                        <div class="tech-item">AI Therapy</div>
+                        <div class="tech-item">Privacy-Safe</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Profiles Section -->
+    <section id="profiles" class="profiles">
+        <div class="container">
+            <h2 class="section-title">User Profiles</h2>
+            <p class="section-subtitle">Monitor stress levels of multiple users.</p>
+            <!-- Profile Input Form -->
+            <form id="profileForm" class="profile-form">
+                <input type="text" id="userName" placeholder="Name" required>
+                <input type="text" id="userNotes" placeholder="Notes">
+                <input type="file" id="userImage" accept="image/*" required>
+                <button type="submit" class="btn-primary">Add Profile & Predict Stress</button>
+            </form>
+            <div class="profiles-grid" id="profilesGrid">
+                <!-- Profile cards will be added here dynamically -->
+            </div>
+        </div>
+    </section>
+    <script>
+    const profileForm = document.getElementById('profileForm');
+    const profilesGrid = document.getElementById('profilesGrid');
+
+    profileForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('userName').value;
+        const notes = document.getElementById('userNotes').value;
+        const imageInput = document.getElementById('userImage');
+        const file = imageInput.files[0];
+        if (!file) return;
+
+        // Send image to backend for stress prediction
+        const formData = new FormData();
+        formData.append('image', file);
+        try {
+            const response = await fetch('/api/detect-emotion', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            // Assume result.stress_level is returned from backend
+            const stress = result.stress_level || 0;
+            addProfileCard(name, stress, notes, file);
+        } catch (err) {
+            alert('Prediction failed. Please try again.');
+            addProfileCard(name, 0, notes, file);
+        }
+        profileForm.reset();
+    });
+
+    function addProfileCard(name, stress, notes, file) {
+        const card = document.createElement('div');
+        card.className = 'profile-card';
+        const imgURL = file ? URL.createObjectURL(file) : 'profile_placeholder.jpg';
+        card.innerHTML = `
+            <img src="${imgURL}" alt="Profile Picture" class="profile-picture">
+            <h3 class="profile-name">${name}</h3>
+            <p class="profile-stress">Stress Level: ${stress}%</p>
+            <div class="stress-graph">
+                <div class="stress-bar" style="width: ${stress}%; background: ${getStressColor(stress)};"></div>
+            </div>
+            <p class="profile-note">${notes}</p>
+        `;
+        profilesGrid.appendChild(card);
+    }
+
+    function getStressColor(stress) {
+        if (stress < 30) return '#10B981'; // green
+        if (stress < 70) return '#F59E42'; // orange
+        return '#EF4444'; // red
+    }
+
+    // Clear all profile cards and logs
+    function clearProfilesAndLogs() {
+        document.getElementById('profilesGrid').innerHTML = '';
+        const logsBody = document.getElementById('logsBody');
+        if (logsBody) logsBody.innerHTML = '';
+    }
+    </script>
+
+    <!-- Log Page Section -->
+    <section id="logs" class="logs">
+        <div class="container">
+            <h2 class="section-title">User Activity Logs</h2>
+            <p class="section-subtitle">View and track stress detection history for all users.</p>
+            <div class="logs-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Stress Level</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsBody">
+                        <!-- Log entries will be added here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <script>
+    // Add log entry when a profile is created
+    function addLogEntry(name, stress, notes) {
+        const logsBody = document.getElementById('logsBody');
+        const row = document.createElement('tr');
+        const date = new Date().toISOString().slice(0, 10);
+        row.innerHTML = `
+            <td>${name}</td>
+            <td>${date}</td>
+            <td>${stress}%</td>
+            <td>${notes}</td>
+        `;
+        logsBody.appendChild(row);
+    }
+    // Patch: Hook into addProfileCard to also add log entry
+    const originalAddProfileCard = window.addProfileCard;
+    window.addProfileCard = function(name, stress, notes, file) {
+        originalAddProfileCard(name, stress, notes, file);
+        addLogEntry(name, stress, notes);
+    };
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-circle small">
+                        <div class="logo-inner">
+                            <div class="waveform"></div>
+                            <div class="profile-silhouette"></div>
+                            <div class="digital-blocks">
+                                <div class="block"></div>
+                                <div class="block"></div>
+                                <div class="block"></div>
+                                <div class="block"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="logo-text">ZenSync</span>
+                </div>
+                <p>&copy; 2025 ZenSync. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
